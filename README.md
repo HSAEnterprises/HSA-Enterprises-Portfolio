@@ -30,3 +30,6 @@ A responsive, single-page portfolio website for HSA Enterprises, focused on Shop
 ## Deployment
 
 Keep `index.html`, `style.css`, `script.js`, and all image assets in the same published directory. The contact form uses the existing EmailJS service and template configuration; test a real submission after deployment.
+
+
+Mobile/performance update: optimized WebP images, async non-critical styles, lazy-loaded portfolio media, and a dedicated small-screen layout pass.

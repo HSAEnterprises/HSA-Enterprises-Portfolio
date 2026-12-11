@@ -1,361 +1,107 @@
-// ==============================
-// HSA Enterprises Portfolio
-// script.js
-// ==============================
+(() => {
+  const header = document.getElementById('header');
+  const progress = document.getElementById('progress-bar');
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('navbar');
 
-// ==============================
-// SCROLL ANIMATION
-// ==============================
+  const updateScroll = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    if (header) header.classList.toggle('scrolled', y > 25);
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.width = `${total > 0 ? (y / total) * 100 : 0}%`;
+  };
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
 
-const sections = document.querySelectorAll("section");
+  if (menuButton && nav) {
+    menuButton.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+  }
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
+
+  document.addEventListener('click', event => {
+    if (nav && menuButton && nav.classList.contains('open') && !nav.contains(event.target) && !menuButton.contains(event.target)) {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
     }
   });
-}, {
-  threshold: 0.2
-});
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav && menuButton) {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }
+  });
 
-sections.forEach((section) => {
-  section.classList.add("hidden");
-  observer.observe(section);
-});
-
-
-// ==============================
-// HEADER SHADOW
-// ==============================
-
-window.addEventListener("scroll", () => {
-
-  const header = document.querySelector("header");
-
-  if (window.scrollY > 50) {
-    header.style.boxShadow = "0 5px 20px rgba(0,0,0,.5)";
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => observer.observe(item));
   } else {
-    header.style.boxShadow = "none";
+    revealItems.forEach(item => item.classList.add('visible'));
   }
 
-});
-
-
-// ==============================
-// MOBILE MENU
-// ==============================
-
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector("nav");
-
-if (menuToggle && nav) {
-
-  menuToggle.addEventListener("click", () => {
-
-    nav.classList.toggle("show-menu");
-
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const item = button.closest('.faq-item');
+      const willOpen = !item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(row => {
+        row.classList.remove('open');
+        row.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        item.classList.add('open');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
   });
 
-}
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
 
-
-// ==============================
-// PROJECT MODAL
-// ==============================
-
-const modal = document.querySelector(".project-modal");
-
-if (modal) {
-
-  document.querySelectorAll(".view-project").forEach((btn) => {
-
-    btn.addEventListener("click", function (e) {
-
-      e.preventDefault();
-
-      document.getElementById("modal-title").innerText = this.dataset.title;
-      document.getElementById("modal-description").innerText = this.dataset.description;
-      document.getElementById("modal-image").src = this.dataset.image;
-
-      modal.style.display = "flex";
-
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  if (form) {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!status) return;
+      if (!window.emailjs) {
+        status.textContent = 'The enquiry form is temporarily unavailable. Please contact us directly on WhatsApp or email.';
+        status.classList.add('error');
+        return;
+      }
+      status.textContent = 'Sending your enquiry…';
+      status.classList.remove('error');
+      const submit = form.querySelector('button[type="submit"]');
+      if (submit) submit.disabled = true;
+      try {
+        emailjs.init({ publicKey: 'sjuwfOnyjgPpyBULR' });
+        await emailjs.sendForm('service_28u5z9c', 'template_yyexrrh', form);
+        status.textContent = 'Thank you! Your enquiry has been sent successfully.';
+        form.reset();
+      } catch (error) {
+        console.error('EmailJS submission failed:', error);
+        status.textContent = 'We could not send your enquiry right now. Please contact us directly on WhatsApp or email.';
+        status.classList.add('error');
+      } finally {
+        if (submit) submit.disabled = false;
+      }
     });
-
-  });
-
-  const closeBtn = document.querySelector(".close-modal");
-
-  if (closeBtn) {
-
-    closeBtn.addEventListener("click", () => {
-
-      modal.style.display = "none";
-
-    });
-
   }
-
-  window.addEventListener("click", (e) => {
-
-    if (e.target === modal) {
-
-      modal.style.display = "none";
-
-    }
-
-  });
-
-}
-
-
-// ==============================
-// TESTIMONIAL SLIDER
-// ==============================
-
-const testimonials = document.querySelectorAll(".testimonial");
-
-if (testimonials.length > 0) {
-
-  let current = 0;
-
-  setInterval(() => {
-
-    testimonials[current].classList.remove("active");
-
-    current = (current + 1) % testimonials.length;
-
-    testimonials[current].classList.add("active");
-
-  }, 4000);
-
-}
-
-
-// ==============================
-// FAQ
-// ==============================
-
-document.querySelectorAll(".faq-question").forEach((question) => {
-
-  question.addEventListener("click", () => {
-
-    const answer = question.nextElementSibling;
-
-    if (answer.style.display === "block") {
-
-      answer.style.display = "none";
-
-    } else {
-
-      answer.style.display = "block";
-
-    }
-
-  });
-
-});
-
-
-// ==============================
-// EMAILJS
-// ==============================
-
-emailjs.init("sjuwfOnyjgPpyBULR");
-
-const contactForm = document.getElementById("contact-form");
-const formStatus = document.getElementById("form-status");
-
-if (contactForm) {
-
-  contactForm.addEventListener("submit", function (e) {
-
-    e.preventDefault();
-
-    formStatus.innerHTML = "Sending...";
-    formStatus.style.color = "#d4af37";
-
-    emailjs.sendForm(
-      "service_28u5z9c",
-      "template_yyexrrh",
-      this
-    )
-
-    .then(() => {
-
-      formStatus.innerHTML = "✅ Message sent successfully!";
-      formStatus.style.color = "#4CAF50";
-
-      contactForm.reset();
-
-    })
-
-    .catch((error) => {
-
-      console.error(error);
-
-      formStatus.innerHTML = "❌ Failed to send message.";
-      formStatus.style.color = "#ff4d4d";
-
-    });
-
-  });
-
-}
-// Loader
-
-window.addEventListener("load",()=>{
-
-const loader=document.getElementById("loader");
-
-loader.style.opacity="0";
-
-setTimeout(()=>{
-
-loader.style.display="none";
-
-},600);
-
-});
-// Progress Bar
-
-window.addEventListener("scroll",()=>{
-
-const scrollTop=document.documentElement.scrollTop;
-
-const scrollHeight=
-document.documentElement.scrollHeight-
-document.documentElement.clientHeight;
-
-const progress=(scrollTop/scrollHeight)*100;
-
-document.getElementById("progress-bar").style.width=
-progress+"%";
-
-});
-// Counter Animation
-
-const counters=document.querySelectorAll(".stat-card h2");
-
-const counterObserver=new IntersectionObserver(entries=>{
-
-entries.forEach(entry=>{
-
-if(entry.isIntersecting){
-
-const counter=entry.target;
-
-const target=counter.innerText;
-
-const num=parseInt(target);
-
-if(!isNaN(num)){
-
-let current=0;
-
-const update=()=>{
-
-current+=Math.ceil(num/40);
-
-if(current>=num){
-
-counter.innerText=target;
-
-}else{
-
-counter.innerText=current+"+";
-
-requestAnimationFrame(update);
-
-}
-
-};
-
-update();
-
-}
-
-}
-
-});
-
-});
-
-counters.forEach(counter=>counterObserver.observe(counter));
-// ===============================
-// Active Navigation
-// ===============================
-
-const navLinks = document.querySelectorAll("nav a");
-
-window.addEventListener("scroll", () => {
-
-let current = "";
-
-document.querySelectorAll("section").forEach(section => {
-
-const sectionTop = section.offsetTop - 120;
-
-if(pageYOffset >= sectionTop){
-
-current = section.getAttribute("id");
-
-}
-
-});
-
-navLinks.forEach(link => {
-
-link.classList.remove("active");
-
-if(link.getAttribute("href") === "#" + current){
-
-link.classList.add("active");
-
-}
-
-});
-
-});
-// ===========================
-// Scroll To Top
-// ===========================
-
-const topBtn=document.getElementById("topBtn");
-
-window.addEventListener("scroll",()=>{
-
-if(window.scrollY>500){
-
-topBtn.style.display="block";
-
-}else{
-
-topBtn.style.display="none";
-
-}
-
-});
-
-topBtn.onclick=()=>{
-
-window.scrollTo({
-
-top:0,
-
-behavior:"smooth"
-
-});
-
-};
-// Cursor Glow
-
-const glow=document.getElementById("cursor-glow");
-
-document.addEventListener("mousemove",(e)=>{
-
-glow.style.left=e.clientX+"px";
-
-glow.style.top=e.clientY+"px";
-
-});
+})();
