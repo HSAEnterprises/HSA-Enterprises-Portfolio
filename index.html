@@ -135,7 +135,8 @@
         <form id="contact-form" class="contact-form reveal">
           <div class="form-heading"><span>PROJECT ENQUIRY</span><i class="fa-solid fa-arrow-down-right-dots"></i></div>
           <label for="name">Your name</label><input id="name" type="text" name="from_name" placeholder="Enter your name" required>
-          <label for="email">Email address</label><input id="email" type="email" name="reply_to" placeholder="you@example.com" required>
+          <label for="email">Email address</label><input id="email" type="email" name="reply_to" placeholder="you@example.com" autocomplete="email" required>
+          <label for="whatsapp">WhatsApp number</label><input id="whatsapp" type="tel" name="whatsapp" placeholder="e.g. +92 300 1234567" autocomplete="tel" inputmode="tel" required>
           <label for="business">Business / brand <span>(optional)</span></label><input id="business" type="text" name="business" placeholder="Your business name">
           <label for="service">What do you need?</label><select id="service" name="service" required><option value="" disabled selected>Select a service</option><option>Shopify store development</option><option>Theme customization</option><option>Store redesign</option><option>Landing page design</option><option>Conversion optimization</option><option>Meta ads management</option><option>Something else</option></select>
           <label for="message">Tell us about your project</label><textarea id="message" name="message" rows="4" placeholder="A few details about your goals and requirements..." required></textarea>
