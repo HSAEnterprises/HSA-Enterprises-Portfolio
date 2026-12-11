@@ -1,31 +1,32 @@
 # HSA Enterprises Portfolio
 
-Welcome to the official portfolio of **HSA Enterprises**.
+A responsive, single-page portfolio website for HSA Enterprises, focused on Shopify store development and e-commerce solutions.
 
-## About
+## Included sections
 
-HSA Enterprises is a digital agency founded by **Shariq Ahmad**, specializing in professional Shopify store development and e-commerce solutions. We help businesses build modern, responsive, and high-converting online stores.
+- Hero and agency introduction
+- Shopify and e-commerce services
+- Selected portfolio concepts
+- Store transformation showcase
+- Project process
+- Founder introduction
+- FAQs and contact enquiry form
 
-## Services
-
-- Shopify Store Development
-- Shopify Theme Customization
-- Store Redesign
-- Landing Page Design
-- E-commerce Solutions
-- Meta Ads Management
-
-## Technologies
+## Built with
 
 - HTML5
 - CSS3
-- JavaScript
+- Vanilla JavaScript
+- Font Awesome icons
+- Google Fonts
+- EmailJS contact form integration
 
 ## Contact
 
-**Shariq Ahmad**
+- **Founder:** Shariq Ahmad
+- **WhatsApp:** +92 321 5545188
+- **Email:** hsadigitalmarketingagency@gmail.com
 
-📱 WhatsApp: +92 321 5545188
-Email: hsadigitalmarketingagency@gmail.com
+## Deployment
 
-© 2026 HSA Enterprises. All Rights Reserved.
+Keep `index.html`, `style.css`, `script.js`, and all image assets in the same published directory. The contact form uses the existing EmailJS service and template configuration; test a real submission after deployment.
