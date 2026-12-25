@@ -34,6 +34,7 @@
       <a href="#expertise" class="nav-link">Services</a>
       <a href="#work" class="nav-link">Portfolio</a>
       <a href="#about" class="nav-link">About</a>
+      <a href="skill-n-scale.html" class="nav-link">Skill N' Scale</a>
       <a href="#contact" class="nav-link">Contact</a>
       <a href="https://wa.me/923215545188" class="nav-cta" target="_blank" rel="noopener">Let’s Talk <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
     </nav>
@@ -147,6 +148,105 @@
       </div>
     </section>
   </main>
+
+
+  <!-- Skill N' Scale promotional popup -->
+  <div class="sns-popup-backdrop" id="snsPopup" aria-hidden="true">
+    <section class="sns-popup" role="dialog" aria-modal="true" aria-labelledby="snsPopupTitle">
+      <button class="sns-popup-close" id="snsPopupClose" type="button" aria-label="Close popup">&times;</button>
+      <div class="sns-popup-kicker">2027 EDITION · FOR STUDENTS</div>
+      <div class="sns-popup-badge">6 WEEKS LIVE</div>
+      <h2 id="snsPopupTitle">SKILL N'<br><span>SCALE BOOTCAMP</span></h2>
+      <p>Explore Shopify, E-Commerce and Digital Marketing, including Meta Ads — with live sessions led by the Founder &amp; CEO of HSA Enterprises.</p>
+      <div class="sns-popup-reward">🏆 Laptop prize for the top performer</div>
+      <a class="sns-popup-button" href="skill-n-scale.html">Explore the Bootcamp <span>→</span></a>
+      <small>Limited to 15 students</small>
+    </section>
+  </div>
+
+  <style>
+    .sns-popup-backdrop {
+      position: fixed; inset: 0; z-index: 9999; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(3, 7, 14, .78); backdrop-filter: blur(7px);
+    }
+    .sns-popup-backdrop.is-visible { display: flex; animation: snsFade .25s ease; }
+    .sns-popup {
+      position: relative; width: min(100%, 510px); overflow: hidden;
+      padding: 43px 35px 35px; text-align: center; color: #fff;
+      border: 1px solid rgba(238, 184, 67, .55); border-radius: 18px;
+      background: radial-gradient(ellipse at 50% 0%, #29364c 0%, #101827 55%, #090d15 100%);
+      box-shadow: 0 25px 90px rgba(0,0,0,.5);
+    }
+    .sns-popup:before {
+      content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%;
+      background: rgba(235, 180, 57, .10); filter: blur(45px); top: -130px; left: calc(50% - 115px);
+      pointer-events: none;
+    }
+    .sns-popup-close {
+      position: absolute; top: 12px; right: 16px; width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 50%;
+      color: #fff; background: rgba(255,255,255,.08); font-size: 25px; cursor: pointer;
+    }
+    .sns-popup-kicker { color: #f2c35d; font-size: 11px; letter-spacing: 2.3px; font-weight: 800; }
+    .sns-popup-badge {
+      display: inline-block; margin: 19px 0 13px; padding: 5px 13px;
+      border-radius: 30px; color: #111; background: #f2c35d; font-size: 11px; font-weight: 900; letter-spacing: 1px;
+    }
+    .sns-popup h2 { position: relative; font-size: clamp(30px, 7vw, 43px); line-height: 1.08; letter-spacing: -1.5px; }
+    .sns-popup h2 span { color: #f2c35d; }
+    .sns-popup p { max-width: 390px; margin: 17px auto; color: #c3cad5; font-size: 14px; line-height: 1.7; }
+    .sns-popup-reward { margin: 17px 0 22px; color: #f6d98f; font-size: 13px; font-weight: 700; }
+    .sns-popup-button {
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      width: 100%; padding: 14px 20px; border-radius: 7px;
+      background: #f2c35d; color: #10131a; text-decoration: none; font-weight: 900; font-size: 14px;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .sns-popup-button:hover { transform: translateY(-2px); background: #ffda83; }
+    .sns-popup small { display: block; margin-top: 13px; color: #aeb8c7; font-size: 11px; }
+    @keyframes snsFade { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width: 480px) {
+      .sns-popup { padding: 42px 22px 27px; }
+      .sns-popup p { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sns-popup-backdrop.is-visible { animation: none; }
+      .sns-popup-button { transition: none; }
+    }
+  </style>
+
+  <script>
+    (function () {
+      const popup = document.getElementById("snsPopup");
+      const closeButton = document.getElementById("snsPopupClose");
+      if (!popup || !closeButton) return;
+
+      function closePopup() {
+        popup.classList.remove("is-visible");
+        popup.setAttribute("aria-hidden", "true");
+        try { sessionStorage.setItem("hsaSkillNScalePopupSeen", "1"); } catch (e) {}
+      }
+
+      closeButton.addEventListener("click", closePopup);
+      popup.addEventListener("click", function (event) {
+        if (event.target === popup) closePopup();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && popup.classList.contains("is-visible")) closePopup();
+      });
+
+      let alreadySeen = false;
+      try { alreadySeen = sessionStorage.getItem("hsaSkillNScalePopupSeen") === "1"; } catch (e) {}
+      if (!alreadySeen) {
+        window.setTimeout(function () {
+          popup.classList.add("is-visible");
+          popup.setAttribute("aria-hidden", "false");
+          closeButton.focus();
+        }, 1200);
+      }
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="section-wrap footer-main"><div class="footer-brand"><a class="brand" href="#home"><img src="logo.webp" alt="HSA Enterprises logo"><span>HSA <b>ENTERPRISES</b><small>SHOPIFY & E-COMMERCE</small></span></a><p>Thoughtful Shopify development and e-commerce solutions for brands ready to move forward.</p></div><div class="footer-nav"><b>EXPLORE</b><a href="#expertise">Services</a><a href="#work">Portfolio</a><a href="#about">About</a><a href="#faq">FAQs</a></div><div class="footer-nav"><b>GET IN TOUCH</b><a href="mailto:hsadigitalmarketingagency@gmail.com">Email HSA</a><a href="https://wa.me/923215545188" target="_blank" rel="noopener">WhatsApp</a><a href="#contact">Project enquiry</a></div><a class="back-top" href="#home" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a></div>
