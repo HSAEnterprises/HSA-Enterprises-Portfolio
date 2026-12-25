@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Skill N' Scale Bootcamp 2027 | HSA Enterprises</title>
+
+<meta name="description" content="Join Skill N' Scale Bootcamp 2027. Learn Shopify, E-Commerce, Digital Marketing and Meta Ads through six weeks of live training.">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+:root {
+    --gold: #f5bd35;
+    --gold-light: #ffda75;
+    --bg: #080d18;
+    --card: #111a2a;
+    --text: #ffffff;
+    --muted: #aab4c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+nav {
+    padding: 22px 0;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.nav-btn, .btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #111;
+    padding: 12px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav-btn:hover, .btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.hero {
+    padding: 95px 0 85px;
+    text-align: center;
+    background:
+    radial-gradient(ellipse at top, #25334d 0%, #080d18 65%);
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 7px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 720px;
+    margin: 22px auto 30px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.hero-info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.info-box {
+    background: #ffffff0b;
+    border: 1px solid #ffffff20;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+section {
+    padding: 80px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin-bottom: 12px;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.about-text {
+    max-width: 850px;
+    text-align: center;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #ffffff14;
+    border-radius: 14px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.timeline {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    gap: 16px;
+}
+
+.week {
+    display: flex;
+    gap: 20px;
+    background: var(--card);
+    padding: 22px;
+    border-radius: 10px;
+    border-left: 3px solid var(--gold);
+}
+
+.week strong {
+    color: var(--gold);
+    min-width: 90px;
+}
+
+.week p {
+    color: var(--muted);
+}
+
+.prize {
+    text-align: center;
+    background: linear-gradient(135deg, #1c2639, #101827);
+    border: 1px solid #eab83c65;
+    border-radius: 20px;
+    padding: 55px 25px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.prize .trophy {
+    font-size: 65px;
+}
+
+.prize h2 {
+    color: var(--gold);
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.prize p {
+    color: var(--muted);
+}
+
+.prize-list {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.prize-list span {
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+.enroll-section {
+    background: linear-gradient(180deg, #080d18, #101a2b);
+}
+
+.form-wrapper {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid #ffffff20;
+    border-radius: 16px;
+}
+
+.form-wrapper h2 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.form-wrapper > p {
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ffffff25;
+    border-radius: 7px;
+    background: #080f1c;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+}
+
+select option {
+    background: #111a2a;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-wrapper .btn {
+    width: 100%;
+    margin-top: 25px;
+    font-size: 16px;
+}
+
+#formMessage {
+    text-align: center;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+    border-top: 1px solid #ffffff15;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+@media(max-width: 750px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    .form-wrapper {
+        padding: 25px 18px;
+    }
+
+    .week {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .nav-btn {
+        padding: 9px 13px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="container nav-inner">
+        <div class="brand">SKILL N'<span>SCALE</span></div>
+        <a href="#enroll" class="nav-btn">Apply Now →</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+    <div class="container">
+
+        <div class="tag">2027 EDITION • FOR STUDENTS</div>
+
+        <h1>
+            SKILL N' SCALE<br>
+            <span>BOOTCAMP</span>
+        </h1>
+
+        <p>
+            Don't Just Learn Skills. Learn to Build Your Future.
+            Experience six weeks of live learning, practical projects
+            and digital business education.
+        </p>
+
+        <a href="#enroll" class="btn">APPLY FOR ENROLLMENT →</a>
+
+        <div class="hero-info">
+            <div class="info-box">📅 6 Weeks Live</div>
+            <div class="info-box">👨‍🎓 Only 15 Students</div>
+            <div class="info-box">🏆 Top Performer Award</div>
+        </div>
+
+    </div>
+</header>
+
+<!-- ABOUT -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>ABOUT THE <span>BOOTCAMP</span></h2>
+            <p>A learning experience designed for the next generation.</p>
+        </div>
+
+        <p class="about-text">
+            Skill N' Scale is a six-week live bootcamp designed to introduce
+            students to the world of E-Commerce, Shopify and Digital Marketing.
+            Through structured sessions, practical learning and real-world
+            projects, students will develop valuable digital skills and gain
+            a better understanding of how modern online businesses operate.
+        </p>
+
+    </div>
+</section>
+
+<!-- COURSE FEATURES -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>WHAT WILL YOU <span>LEARN?</span></h2>
+            <p>Explore three essential areas of the digital economy.</p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="icon">🛒</div>
+                <h3>Shopify</h3>
+                <p>
+                    Understand Shopify store development, store design,
+                    product management and the fundamentals of building
+                    an online store.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌐</div>
+                <h3>E-Commerce</h3>
+                <p>
+                    Explore online business fundamentals, digital commerce,
+                    business operations and how online stores work.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">📈</div>
+                <h3>Digital Marketing</h3>
+                <p>
+                    Learn digital marketing fundamentals, Meta Ads,
+                    Facebook & Instagram advertising and marketing strategies.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LIVE TRAINING -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>6 WEEKS OF <span>LIVE LEARNING</span></h2>
+            <p>Learn directly from industry-focused practical sessions.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="week">
+                <strong>WEEK 01</strong>
+                <p>Introduction to Digital Business & E-Commerce.</p>
+            </div>
+
+            <div class="week">
+                <strong>WEEK 02</strong>
+                <p>Shopify Fundamentals & Online Store Development.</p>
+            </div>
+
+            <div class="week">
+                <strong>WEEK 03</strong>
+                <p>Store Design, Product Management & Practical Work.</p>
+            </div>
+
+            <div class="week">
+                <strong>WEEK 04</strong>
+                <p>Digital Marketing Fundamentals & Meta Ads.</p>
+            </div>
+
+            <div class="week">
+                <strong>WEEK 05</strong>
+                <p>Facebook & Instagram Advertising and Practical Projects.</p>
+            </div>
+
+            <div class="week">
+                <strong>WEEK 06</strong>
+                <p>Practical Projects, Learning Review & Final Preparation.</p>
+            </div>
+
+        </div>
+
+        <p style="text-align:center;color:#aab4c5;margin-top:25px;">
+            All sessions will be conducted live with the Founder & CEO
+            of HSA Enterprises.
+        </p>
+
+    </div>
+</section>
+
+<!-- REWARDS -->
+
+<section>
+    <div class="container">
+
+        <div class="prize">
+
+            <div class="trophy">🏆</div>
+
+            <h2>TOP PERFORMER AWARD</h2>
+
+            <p>
+                Outstanding performance deserves outstanding recognition.
+            </p>
+
+            <div class="prize-list">
+                <span>💻 Laptop Prize</span>
+                <span>🌟 Featured on Official Website</span>
+                <span>🏅 Hall of Fame Recognition</span>
+            </div>
+
+            <p style="margin-top:25px;">
+                The top performer will be selected through a final
+                performance assessment after course completion.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- BENEFITS -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>WHY JOIN <span>SKILL N' SCALE?</span></h2>
+            <p>More than just classroom learning.</p>
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="icon">🎓</div>
+                <h3>Live Training</h3>
+                <p>Learn directly from the Founder & CEO of HSA Enterprises.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💻</div>
+                <h3>Hands-On Projects</h3>
+                <p>Apply your learning through practical activities and projects.</p>
+            </div>
+
+            <div class="card">
+                <div class="icon">⭐</div>
+                <h3>Recognition</h3>
+                <p>Get an opportunity to showcase your achievements through our Hall of Fame.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ENROLLMENT FORM -->
+
+<section class="enroll-section" id="enroll">
+
+    <div class="container">
+
+        <div class="form-wrapper">
+
+            <h2>ENROLLMENT <span style="color:#f5bd35;">APPLICATION</span></h2>
+
+            <p>
+                Take your first step towards learning digital skills.
+                Complete the form below to submit your application.
+            </p>
+
+            <form id="enrollmentForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Full Name *</label>
+                        <input type="text" name="student_name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Email Address *</label>
+                        <input type="email" name="student_email" required>
+                    </div>
+
+                    <div class="field">
+                        <label>WhatsApp Number *</label>
+                        <input type="tel" name="whatsapp" required>
+                    </div>
+
+                    <div class="field">
+                        <label>City *</label>
+                        <input type="text" name="city" required>
+                    </div>
+
+                    <div class="field">
+                        <label>School / College Name *</label>
+                        <input type="text" name="institution" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Current Class *</label>
+                        <select name="current_class" required>
+                            <option value="">Select Class</option>
+                            <option>Matric</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>Intermediate Completed</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field full">
+                        <label>Why do you want to join this bootcamp?</label>
+                        <textarea name="reason" placeholder="Tell us briefly about your interest..."></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    SUBMIT APPLICATION →
+                </button>
+
+                <div id="formMessage"></div>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>Skill N' Scale Bootcamp 2027 | <span>HSA Enterprises</span></p>
+    <p>Learn • Build • Grow</p>
+</footer>
+
+<script>
+
+// EMAILJS CONFIGURATION
+
+emailjs.init({
+    publicKey: "sjuwfOnyjgPpyBULR"
+});
+
+const form = document.getElementById("enrollmentForm");
+const submitBtn = document.getElementById("submitBtn");
+const formMessage = document.getElementById("formMessage");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.innerText = "SUBMITTING...";
+    formMessage.innerText = "";
+
+    const data = new FormData(form);
+
+    const details = `
+NEW SKILL N' SCALE ENROLLMENT APPLICATION
+
+Student Name: ${data.get("student_name")}
+
+Email: ${data.get("student_email")}
+
+WhatsApp: ${data.get("whatsapp")}
+
+City: ${data.get("city")}
+
+Institution: ${data.get("institution")}
+
+Current Class: ${data.get("current_class")}
+
+Reason for Joining:
+${data.get("reason")}
+
+Course: Skill N' Scale Bootcamp 2027
+Duration: 6 Weeks
+`;
+
+    const templateParams = {
+        from_name: data.get("student_name"),
+        email_id: data.get("student_email"),
+        reply_to: data.get("student_email"),
+        message: details
+    };
+
+    emailjs.send(
+        "service_28u5z9c",
+        "template_yyexrrh",
+        templateParams
+    )
+    .then(function() {
+
+        formMessage.style.color = "#55df91";
+        formMessage.innerText =
+        "Application submitted successfully! Thank you for applying.";
+
+        form.reset();
+
+    })
+    .catch(function(error) {
+
+        console.error("EmailJS Error:", error);
+
+        formMessage.style.color = "#ff7777";
+        formMessage.innerText =
+        "Something went wrong. Please try again.";
+
+    })
+    .finally(function() {
+
+        submitBtn.disabled = false;
+        submitBtn.innerText = "SUBMIT APPLICATION →";
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
